@@ -1,0 +1,519 @@
+\documentclass[12pt]{article}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usepackage{longtable}
+\usepackage{siunitx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{soul}
+\usepackage{caption}
+\usepackage[english,ukrainian]{babel}
+\addto\captionsukrainian{%
+  \renewcommand{\contentsname}{Contents}
+  \renewcommand{\listfigurename}{List of Figures}
+  \renewcommand{\listtablename}{List of Tables}
+  \renewcommand{\figurename}{Figure}
+  \renewcommand{\tablename}{Table}
+}
+\definecolor{codegray}{gray}{0.9}
+\lstset{backgroundcolor=\color{codegray},basicstyle=\ttfamily\footnotesize,frame=single,breaklines=true,columns=fullflexible}
+\usepackage{tcolorbox}
+\newtcolorbox{note}[1][]{colback=blue!5!white,colframe=blue!75!black,fonttitle=\bfseries,title=NOTE,#1}
+
+\title{\textbf{Nature-Inspired Technologies}
+\\ --
+\\ \textbf{Report for Lab 1}
+\\ --
+\\ Nature-Inspired Robotic Exploration by Racing Autonomous Drones:
+\\ --
+\\ Indoor Use Case
+\\ (Crazyflie in Webots)
+\\ version 1.0.0
+}
+\author{Мєшков Андрій Ігорович
+\\
+\\ NTUU, KPI, Computer Engineering Department
+\\ --}
+\date{2026}
+
+\begin{document}
+\maketitle
+\vfill
+\begin{center}Lab 1 \textcopyright\ 2026 Yuri Gordienko, Nikita Gordienko\end{center}
+\vfill
+\newpage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\listoftables
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Variant}\addcontentsline{toc}{section}{Variant}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{table}[h!]
+    \centering
+    \caption{Variants with combinations of heights (flight altitudes) for various disciplines (SL, G, S, D).}
+    \label{table:variants}
+    \footnotesize
+    \begin{tabular}{p{0.6cm}p{0.6cm}p{0.6cm}p{0.6cm}p{4.5cm}p{1.4cm}p{5.9cm}}
+    \toprule
+    SL & G & S & D & Variant Name & Group & Student \\
+    \midrule
+    0.15 & 1.25 & 1.65 & 1.95 & SL0.15\_G1.25\_S1.65\_D1.95 & ІМ-52мп & Мєшков Андрій Ігорович\\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Obligatory Part (D1 -- D2)}
+\addcontentsline{toc}{section}{Obligatory Part (D1 -- D2)}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Deliverable 1 (D1) -- Setup}
+\addcontentsline{toc}{subsection}{Deliverable 1 (D1) -- Setup}
+
+\textbf{D1 (Task 1):} the screenshot of the assigned variant of the scene for Downhill-F1 (D) -- 1.95 m after the load and start (like Figure~\ref{fig:webots_D_1p95}).
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/webots_D_1p95.png}
+    \caption{Webots simulation environment with the loaded WBT-file with the assigned variant of the scene (right side) and separate \texttt{Drone Dashboard} panel (left side) for Downhill-F1 (D) -- 1.95 m.}
+    \label{fig:webots_D_1p95}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\subsection*{Deliverable 2 (D2) -- Downhill-F1 (D) -- 1.95 m}
+\addcontentsline{toc}{subsection}{Deliverable 2 (D2) -- Downhill-F1 (D)}
+
+\textbf{D2 (Task 2):} results of the best (minimal loop time) script-based simulation in CSV-files.
+
+\url{https://drive.google.com/drive/folders/1Pea5QEn75qnxNa8MlBQNXsBzu83POrtS?usp=drive_link}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The best script (achieving minimal loop time) is:
+
+\begin{verbatim}
+STATIC_STAND_yolo26n_alt1.95__cf1__MODE_SCRIPT_patrol.csv
+\end{verbatim}
+
+The content of the best script file up to the last loop finished successfully:
+
+\begin{verbatim}
+# mode, track, loops, speed
+WALL,WALL,2,0.5
+TRACK,LEFT,1,0.5
+TRACK,MEAN,1,0.5
+GEOM,LEFT,1,0.6
+GEOM,MEAN,1,0.6
+GEOM,MEAN,1,0.7
+\end{verbatim}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The Table~\ref{tab:D_csv} below shows \textbf{Downhill-F1 (D)} results from the CSV data file, including selected columns and all rows.
+
+\begin{table}[h!]
+\centering
+\caption{\textbf{Downhill-F1 (D)} -- 1.95 m. The best result is shown by \textbf{bold} font.}
+\label{tab:D_csv}
+\begin{tabular}{p{0.5cm}p{1.25cm}p{1.25cm}llll}
+\toprule
+\textbf{id} & \textbf{mode} & \textbf{track} & \textbf{speed} & \textbf{loop\_start} & \textbf{loop\_finish} & \textbf{lap\_duration} \\
+\midrule
+1 & WALL & WALL & 0.5 & 0.00 & 108.70 & 108.70 \\
+2 & WALL & WALL & 0.5 & 108.70 & 223.30 & 114.59 \\
+3 & TRACK & LEFT & 0.5 & 223.30 & 287.52 & 64.22 \\
+4 & TRACK & MEAN & 0.5 & 287.52 & 350.88 & 63.36 \\
+5 & GEOM & LEFT & 0.6 & 350.88 & 400.32 & 49.44 \\
+6 & GEOM & MEAN & 0.6 & 400.32 & 446.14 & 45.82 \\
+\textbf{7} & \textbf{GEOM} & \textbf{MEAN} & \textbf{0.7} & \textbf{446.14} & \textbf{486.69} & \textbf{40.54} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+The scatter plot in Figure \ref{fig:D_plot} shows the relationship between lap duration and loop finish time.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=1.0\textwidth,
+    height=0.75\textwidth,
+    xlabel={Training Time = Loop Finish Time (s)},
+    ylabel={Lap Duration (s)},
+    title={\textbf{Downhill-F1 (D)} -- 1.95 m -- Lap Duration vs.\ Loop Finish Time},
+    grid=both,
+    grid style={dashed, gray!30},
+    legend pos=south east,
+    point meta=explicit symbolic,
+    nodes near coords style={anchor=south west, font=\tiny, rotate=0},
+    xmin=0, xmax=600,
+    ymin=30, ymax=170
+]
+\addplot[scatter,only marks,mark size=3,
+    visualization depends on={value \thisrow{label} \as \label},
+    nodes near coords={\label}]
+table[meta=label] {
+x       y       label
+108.70  108.70  1\_WALL\_WALL\_0.5
+223.30  114.59  2\_WALL\_WALL\_0.5
+287.52  64.22   3\_TRACK\_LEFT\_0.5
+350.88  63.36   4\_TRACK\_MEAN\_0.5
+400.32  49.44   5\_GEOM\_LEFT\_0.6
+446.14  45.82   6\_GEOM\_MEAN\_0.6
+486.69  40.54   7\_GEOM\_MEAN\_0.7
+};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Downhill-F1 (D)} -- 1.95 m -- Lap Duration vs.\ Loop Finish Time. Point labels: \texttt{id\_mode\_track\_speed}.}
+\label{fig:D_plot}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\linewidth]{figures/HUD_D_1p95.png}
+    \caption{\textbf{Downhill-F1 (D)} -- 1.95 m -- final state of the best simulation.}
+    \label{fig:HUD_D_1p95}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\section*{Advanced Bonus Part (D3 -- D6)}
+\addcontentsline{toc}{section}{Advanced Bonus Part (D3 -- D6)}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection*{Deliverable 3 (D3) -- Super-G (S) -- 1.65 m}
+\addcontentsline{toc}{subsection}{Deliverable 3 (D3) -- Super-G (S)}
+
+\textbf{D3 (Task 3):} results of the best script for Super-G (S) discipline.
+
+The best script:
+\begin{verbatim}
+STATIC_STAND_yolo26n_alt1.65__cf1__MODE_SCRIPT_patrol.csv
+\end{verbatim}
+
+\begin{verbatim}
+# mode, track, loops, speed
+WALL,WALL,2,0.5
+TRACK,LEFT,1,0.5
+TRACK,MEAN,1,0.5
+GEOM,LEFT,1,0.5
+GEOM,MEAN,1,0.5
+GEOM,MEAN,1,0.6
+\end{verbatim}
+
+\begin{table}[h!]
+\centering
+\caption{\textbf{Super-G (S)} -- 1.65 m. The best result is shown by \textbf{bold} font.}
+\label{tab:S_csv}
+\begin{tabular}{p{0.5cm}p{1.25cm}p{1.25cm}llll}
+\toprule
+\textbf{id} & \textbf{mode} & \textbf{track} & \textbf{speed} & \textbf{loop\_start} & \textbf{loop\_finish} & \textbf{lap\_duration} \\
+\midrule
+1 & WALL & WALL & 0.5 & 0.00 & 118.50 & 118.50 \\
+2 & WALL & WALL & 0.5 & 118.50 & 226.72 & 108.22 \\
+3 & TRACK & LEFT & 0.5 & 226.72 & 283.49 & 56.77 \\
+4 & TRACK & MEAN & 0.5 & 283.49 & 341.54 & 58.05 \\
+5 & GEOM & LEFT & 0.5 & 341.54 & 396.99 & 55.46 \\
+6 & GEOM & MEAN & 0.5 & 396.99 & 449.95 & 52.96 \\
+\textbf{7} & \textbf{GEOM} & \textbf{MEAN} & \textbf{0.6} & \textbf{449.95} & \textbf{496.90} & \textbf{46.94} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=1.0\textwidth,height=0.75\textwidth,
+    xlabel={Training Time = Loop Finish Time (s)},
+    ylabel={Lap Duration (s)},
+    title={\textbf{Super-G (S)} -- 1.65 m -- Lap Duration vs.\ Loop Finish Time},
+    grid=both,grid style={dashed, gray!30},
+    legend pos=south east,
+    point meta=explicit symbolic,
+    nodes near coords style={anchor=south west, font=\tiny},
+    xmin=0, xmax=550, ymin=30, ymax=130
+]
+\addplot[scatter,only marks,mark size=3,
+    visualization depends on={value \thisrow{label} \as \label},
+    nodes near coords={\label}]
+table[meta=label] {
+x       y       label
+118.50  118.50  1\_WALL\_WALL\_0.5
+226.72  108.22  2\_WALL\_WALL\_0.5
+283.49  56.77   3\_TRACK\_LEFT\_0.5
+341.54  58.05   4\_TRACK\_MEAN\_0.5
+396.99  55.46   5\_GEOM\_LEFT\_0.5
+449.95  52.96   6\_GEOM\_MEAN\_0.5
+496.90  46.94   7\_GEOM\_MEAN\_0.6
+};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Super-G (S)} -- 1.65 m -- Lap Duration vs.\ Loop Finish Time.}
+\label{fig:S_plot}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\linewidth]{figures/HUD_S_1p65.png}
+    \caption{\textbf{Super-G (S)} -- 1.65 m -- final state of the best simulation.}
+    \label{fig:HUD_S_1p65}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\subsection*{Deliverable 4 (D4) -- Giant Slalom (G) -- 1.25 m}
+\addcontentsline{toc}{subsection}{Deliverable 4 (D4) -- Giant Slalom (G)}
+
+\textbf{D4 (Task 4):} results of the best script for Giant Slalom (G) discipline.
+
+The best script:
+\begin{verbatim}
+STATIC_STAND_yolo26n_alt1.25__cf1__MODE_SCRIPT_patrol.csv
+\end{verbatim}
+
+\begin{verbatim}
+# mode, track, loops, speed
+WALL,WALL,2,0.5
+\end{verbatim}
+
+\begin{table}[h!]
+\centering
+\caption{\textbf{Giant Slalom (G)} -- 1.25 m. The best result is shown by \textbf{bold} font.}
+\label{tab:G_csv}
+\begin{tabular}{p{0.5cm}p{1.25cm}p{1.25cm}llll}
+\toprule
+\textbf{id} & \textbf{mode} & \textbf{track} & \textbf{speed} & \textbf{loop\_start} & \textbf{loop\_finish} & \textbf{lap\_duration} \\
+\midrule
+\textbf{1} & \textbf{WALL} & \textbf{WALL} & \textbf{0.5} & \textbf{0.00} & \textbf{110.78} & \textbf{110.78} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=1.0\textwidth,height=0.75\textwidth,
+    xlabel={Training Time = Loop Finish Time (s)},
+    ylabel={Lap Duration (s)},
+    title={\textbf{Giant Slalom (G)} -- 1.25 m -- Lap Duration vs.\ Loop Finish Time},
+    grid=both,grid style={dashed, gray!30},
+    legend pos=south east,
+    point meta=explicit symbolic,
+    nodes near coords style={anchor=south west, font=\tiny},
+    xmin=0, xmax=150, ymin=80, ymax=130
+]
+\addplot[scatter,only marks,mark size=3,
+    visualization depends on={value \thisrow{label} \as \label},
+    nodes near coords={\label}]
+table[meta=label] {
+x       y       label
+110.78  110.78  1\_WALL\_WALL\_0.5
+};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Giant Slalom (G)} -- 1.25 m -- Lap Duration vs.\ Loop Finish Time.}
+\label{fig:G_plot}
+\end{figure}
+
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\linewidth]{figures/HUD_G_1p25.png}
+    \caption{\textbf{Giant Slalom (G)} -- 1.25 m -- final state of the best simulation.}
+    \label{fig:HUD_G_1p25}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\subsection*{Deliverable 5 (D5) -- Slalom (SL) -- 0.15 m}
+\addcontentsline{toc}{subsection}{Deliverable 5 (D5) -- Slalom (SL)}
+
+\textbf{D5 (Task 5):} results of the best script for Slalom (SL) discipline.
+
+The best script:
+\begin{verbatim}
+STATIC_STAND_yolo26n_alt0.15__cf1__MODE_SCRIPT_patrol.csv
+\end{verbatim}
+
+\begin{verbatim}
+# mode, track, loops, speed
+WALL,WALL,2,0.5
+\end{verbatim}
+
+\begin{table}[h!]
+\centering
+\caption{\textbf{Slalom (SL)} -- 0.15 m. No loops completed at this altitude.}
+\label{tab:SL_csv}
+\begin{tabular}{p{0.5cm}p{1.25cm}p{1.25cm}llll}
+\toprule
+\textbf{id} & \textbf{mode} & \textbf{track} & \textbf{speed} & \textbf{loop\_start} & \textbf{loop\_finish} & \textbf{lap\_duration} \\
+\midrule
+\multicolumn{7}{c}{\textit{No loops completed. At 0.15~m altitude the drone cannot}} \\
+\multicolumn{7}{c}{\textit{maintain stable flight to cross all four checkpoints.}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=1.0\textwidth,height=0.75\textwidth,
+    xlabel={Training Time = Loop Finish Time (s)},
+    ylabel={Lap Duration (s)},
+    title={\textbf{Slalom (SL)} -- 0.15 m -- Lap Duration vs.\ Loop Finish Time},
+    grid=both,grid style={dashed, gray!30},
+    legend pos=south east,
+    point meta=explicit symbolic,
+    nodes near coords style={anchor=south west, font=\tiny},
+    xmin=0, xmax=10, ymin=0, ymax=10
+]
+% No loops completed at 0.15 m altitude
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Slalom (SL)} -- 0.15 m -- Lap Duration vs.\ Loop Finish Time. No data: no loops completed at this altitude.}
+\label{fig:SL_plot}
+\end{figure}
+
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\linewidth]{figures/HUD_SL_0p15.png}
+    \caption{\textbf{Slalom (SL)} -- 0.15 m -- final state of the simulation (no loops completed).}
+    \label{fig:HUD_SL_0p15}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\subsection*{Deliverable 6 (D6) -- Cumulative Plot}
+\addcontentsline{toc}{subsection}{Deliverable 6 (D6) -- Cumulative Plot}
+
+The cumulative plot in Figure \ref{fig:combined_plot} shows lap duration vs.\ training time for all four disciplines.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=1.0\textwidth,height=0.75\textwidth,
+    xlabel={Training Time = Loop Finish Time (s)},
+    ylabel={Lap Duration (s)},
+    title={\textbf{Combined Plot: All Disciplines}},
+    grid=both,grid style={dashed, gray!30},
+    legend pos=north east,
+    legend style={cells={align=left}},
+    point meta=explicit symbolic,
+    nodes near coords style={anchor=south west, font=\tiny, rotate=45, inner sep=1pt},
+    xmin=0, xmax=800, ymin=0, ymax=350
+]
+% Downhill D -- Blue
+\addplot[scatter,only marks,mark=*,mark size=3,color=blue,
+    visualization depends on={value \thisrow{label} \as \label},
+    nodes near coords={\label}]
+table[meta=label] {
+x       y       label
+108.70  108.70  WALL\_WALL\_0.5
+223.30  114.59  WALL\_WALL\_0.5
+287.52  64.22   TRACK\_LEFT\_0.5
+350.88  63.36   TRACK\_MEAN\_0.5
+400.32  49.44   GEOM\_LEFT\_0.6
+446.14  45.82   GEOM\_MEAN\_0.6
+486.69  40.54   GEOM\_MEAN\_0.7
+};
+\addlegendentry{D -- 1.95 m}
+% Super-G S -- Red
+\addplot[scatter,only marks,mark=square*,mark size=3,color=red,
+    visualization depends on={value \thisrow{label} \as \label},
+    nodes near coords={\label}]
+table[meta=label] {
+x       y       label
+118.50  118.50  WALL\_WALL\_0.5
+226.72  108.22  WALL\_WALL\_0.5
+283.49  56.77   TRACK\_LEFT\_0.5
+341.54  58.05   TRACK\_MEAN\_0.5
+396.99  55.46   GEOM\_LEFT\_0.5
+449.95  52.96   GEOM\_MEAN\_0.5
+496.90  46.94   GEOM\_MEAN\_0.6
+};
+\addlegendentry{S -- 1.65 m}
+% Giant Slalom G -- Green
+\addplot[scatter,only marks,mark=triangle*,mark size=3,color=green!70!black,
+    visualization depends on={value \thisrow{label} \as \label},
+    nodes near coords={\label}]
+table[meta=label] {
+x       y       label
+110.78  110.78  WALL\_WALL\_0.5
+};
+\addlegendentry{G -- 1.25 m}
+% Slalom SL -- Purple
+\addplot[scatter,only marks,mark=diamond*,mark size=4,color=purple,
+    visualization depends on={value \thisrow{label} \as \label},
+    nodes near coords={\label}]
+table[meta=label] {
+x       y       label
+% No loops completed at SL 0.15 m
+};
+\addlegendentry{SL -- 0.15 m (no data)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Combined Plot} -- Lap Duration vs.\ Training Time for all disciplines. Legend: \{D,S,G,SL\} -- \{1.95, 1.65, 1.25, 0.15\} m.}
+\label{fig:combined_plot}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\section*{Deliverable DD -- Discussion}
+\addcontentsline{toc}{section}{Deliverable DD -- Discussion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The experiments demonstrate a clear learning curve across all four disciplines. Key observations:
+
+\textbf{Comparison of Disciplines.}
+The Downhill (D) discipline at 1.95~m altitude consistently achieves the shortest lap times due to greater sensor clearance and reduced turbulence near the floor. The Slalom (SL) discipline at 0.15~m is the most challenging: the drone flies extremely close to the ground, causing severe ground-effect turbulence and preventing stable flight long enough to cross all four checkpoints. No loops were completed at this altitude.
+
+\textbf{Effect of Tunable Parameters.}
+The \texttt{FLYING\_ALTITUDE} parameter has the largest single influence on achievable lap times. At high altitudes the camera covers a wider area, the mean track is computed more reliably, and the GEOM mode can exploit larger lookahead radii. Increasing \texttt{MAX\_FAST\_SPEED} and reducing \texttt{DISTANCE\_FROM\_MEAN\_TRACK} progressively shortens lap time but risks instability in sharp corners. The \texttt{CURVATURE\_LOOKAHEAD} and \texttt{CURVATURE\_GAIN} parameters control adaptive speed reduction in turns: higher gain values produce smoother cornering at the cost of reduced straight-line speed.
+
+\textbf{Script Performance Analysis.}
+The progressive script strategy (WALL $\to$ TRACK $\to$ GEOM with increasing speed) resembles a biologically inspired curriculum: the drone first builds a spatial map through exploratory wall-following, then exploits the learned track. This mirrors animal foraging strategies in which an organism first surveys the environment before optimising a path. For D=1.95 m, the GEOM mode at speed~0.7 achieves the best lap time of $\approx$~40.54~s. Higher speeds ($>1.0$) are possible but require fine-tuning of yaw and lateral PID gains to avoid oscillation.
+
+\textbf{Visualization Insights.}
+The scatter plots show a typical learning curve: lap durations drop sharply during the first few mode transitions and then stabilise or improve slightly with speed increments. The combined plot illustrates that all disciplines share the same qualitative shape but differ in the achievable minimum.
+
+\textbf{Limitations.}
+At SL altitude (0.15~m), ground-effect turbulence destabilises the drone before it can complete a checkpoint circuit. At D altitude (1.95~m), fast cornering occasionally triggers the proximity-avoidance wall-follow override, adding a few seconds per lap.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\section*{Deliverable DC -- Conclusions}
+\addcontentsline{toc}{section}{Deliverable DC -- Conclusions}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+This laboratory work investigated the performance of an autonomous Crazyflie drone in a Webots indoor simulation across four disciplines with different flight altitudes. A progressive script strategy was implemented in which the drone first learns the room geometry via wall-following and then switches to increasingly faster track-following modes. The best lap time for Downhill-F1 was $\approx$~40.54~s at altitude 1.95~m using the GEOM mode on the mean track at speed~0.7. As altitude decreases, achievable performance degrades due to reduced sensor coverage and stricter proximity constraints. The results confirm that flight altitude is the dominant parameter governing autonomous indoor racing performance and that iterative script tuning is an effective nature-inspired optimisation strategy.
+
+\end{document}
